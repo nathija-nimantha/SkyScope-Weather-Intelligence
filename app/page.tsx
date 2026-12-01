@@ -221,9 +221,6 @@ export default function WeatherApp() {
     defaultLocation: typeof window !== "undefined" ? localStorage.getItem("defaultLocation") || "London" : "London",
   })
 
-  // Access the API key from .env
-  const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
-
   // Helper functions for unit conversions
   const getTemperature = (tempC: number, tempF: number) => {
     return settings.tempUnit === "C" ? `${Math.round(tempC)}°C` : `${Math.round(tempF)}°F`
@@ -314,7 +311,7 @@ export default function WeatherApp() {
 
     try {
       const response = await fetch(
-          `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${encodeURIComponent(cityName)}&aqi=no`,
+          `/api/weather?q=${encodeURIComponent(cityName)}`,
       )
 
       if (!response.ok) {
@@ -358,7 +355,7 @@ export default function WeatherApp() {
           const { latitude, longitude } = position.coords
           try {
             const response = await fetch(
-                `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${latitude},${longitude}&aqi=no`,
+                `/api/weather?q=${encodeURIComponent(`${latitude},${longitude}`)}`,
             )
 
             if (!response.ok) {
