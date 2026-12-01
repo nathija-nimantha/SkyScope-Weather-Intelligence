@@ -6,24 +6,27 @@
 
 ## 🚀 Features
 
-### 🔎 Search & Display
-- **Search by City Name**: Get current weather data by entering any city.
-- **Google Maps Integration**: Instantly view the searched city on Google Maps.
+### 🔎 Search & Location
+- **City Autocomplete**: Suggestions appear as you type, with keyboard navigation.
+- **Use My Location**: One tap to load the weather where you are.
+- **Google Maps Link**: Open the current location on Google Maps.
 
-### 📊 Weather Analytics
-- **Location Details**: City, country, latitude & longitude.
-- **Temperature Overview**: Display in Celsius, Fahrenheit, or Kelvin.
-- **Wind & Air Movement**: Wind speed, direction, pressure, and humidity.
-- **Visibility & Precipitation**: Cloud cover, precipitation probability, and visibility distance.
-- **Weather Summary**: A short, human-readable summary of the current conditions.
+### 📊 Forecasts & Conditions
+- **Current Conditions**: Temperature, condition, today's high/low and feels-like at a glance.
+- **24-Hour Forecast**: Hourly temperatures with a trend curve and rain chances.
+- **3-Day Forecast**: Daily low/high range bars, colour-coded by temperature.
+- **Today at a Glance**: Morning, afternoon, evening and overnight outlook.
+- **Detail Tiles**: Wind compass, sunrise/sunset arc, air quality (US EPA), UV index, feels like, humidity & dew point, precipitation, visibility and a pressure gauge.
+- **Weather Alerts**: Active government alerts shown on the main card.
 
-### 🎨 Interactive UI
-- **Dynamic Background**: Changes based on weather conditions.
-- **Hover Effects**: Smooth and intuitive interactions.
-- **Responsive Design**: Fully functional across desktop and mobile devices.
+### 🎨 Interface
+- **Living Sky**: The background shifts with the condition and time of day, with rain, snow, stars and lightning effects.
+- **Frosted-Glass Bento Layout**: Responsive grid that re-flows for mobile, tablet and desktop.
+- **Settings That Stick**: Units (°C/°F, km/h · mph · m/s, hPa · inHg · kPa, metric/imperial), 12/24-hour time, auto-refresh, animations and default city — saved on your device.
+- **Accessible Motion**: Animations can be switched off and respect the OS "reduce motion" setting.
 
 ### 🔐 Secure & Efficient
-- **Environment Variables**: API key stored in `.env` (excluded from GitHub).
+- **Server-side API Key**: The WeatherAPI key lives in a server-only env var (`WEATHER_API_KEY`) and is used by the `/api/weather` and `/api/search` routes, so it is never sent to the browser.
 - **Weather API Integration**: Uses [WeatherAPI.com](https://www.weatherapi.com) for real-time data.
 
 ---
@@ -53,7 +56,7 @@ npm install
 ### 3. Setup Environment Variables
 Create a `.env.local` file in the root directory and add your WeatherAPI key:
 ```
-NEXT_PUBLIC_WEATHER_API_KEY=your_weatherapi_key_here
+WEATHER_API_KEY=your_weatherapi_key_here
 ```
 
 ### 4. Run the App
@@ -71,11 +74,14 @@ npm start
 
 ## 📸 Screenshots
 
- >### 🌤️ Main View
-> ![Main View](assets/main_view.png)
+### 🌤️ Clear Day
+![Clear day view](assets/screenshot-day.png)
 
-> ### 📊 Advanced Weather View
-> ![Advanced Weather View](assets/advanced_weather_view.png)
+### 🌧️ Rainy Night
+![Rainy night view](assets/screenshot-rain-night.png)
+
+### 📱 Mobile
+<img src="assets/screenshot-mobile.png" alt="Mobile view" width="320" />
 
 ---
 
