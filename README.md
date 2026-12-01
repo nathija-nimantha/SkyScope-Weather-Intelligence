@@ -23,7 +23,7 @@
 - **Responsive Design**: Fully functional across desktop and mobile devices.
 
 ### 🔐 Secure & Efficient
-- **Environment Variables**: API key stored in `.env` (excluded from GitHub).
+- **Server-side API Key**: The WeatherAPI key lives in a server-only env var (`WEATHER_API_KEY`) and is used by the `/api/weather` route, so it is never sent to the browser.
 - **Weather API Integration**: Uses [WeatherAPI.com](https://www.weatherapi.com) for real-time data.
 
 ---
@@ -53,7 +53,7 @@ npm install
 ### 3. Setup Environment Variables
 Create a `.env.local` file in the root directory and add your WeatherAPI key:
 ```
-NEXT_PUBLIC_WEATHER_API_KEY=your_weatherapi_key_here
+WEATHER_API_KEY=your_weatherapi_key_here
 ```
 
 ### 4. Run the App
