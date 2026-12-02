@@ -14,6 +14,7 @@ import type React from "react"
 import type { AppSettings, WeatherData } from "@/lib/weather-types"
 import {
   AQI_LEVELS,
+  compassName,
   feelsLikeNote,
   formatClock,
   formatDistance,
@@ -66,51 +67,84 @@ function BigValue({ value, unit }: { value: string; unit?: string }) {
 
 /* ------------------------------------------------------------------ */
 
+// Compass geometry (viewBox 0 0 100 100): ticks on the rim, letters inside them,
+// and an arrow short enough that it never runs over a letter.
+const COMPASS_LETTERS = [
+  ["N", 0],
+  ["E", 90],
+  ["S", 180],
+  ["W", 270],
+] as const
+const polar = (deg: number, r: number) => {
+  const a = ((deg - 90) * Math.PI) / 180
+  return { x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) }
+}
+
 function WindTile({ weather, settings }: TileProps) {
   const c = weather.current
   const speed = formatWind(c.wind_kph, c.wind_mph, settings)
   const gust = formatWind(c.gust_kph, c.gust_mph, settings)
+  const calm = c.wind_kph < 2
   // wind_degree is where the wind comes FROM; the arrow shows where it blows TO.
   const rotation = (c.wind_degree + 180) % 360
+  const note = calm ? "Calm." : `${windDescriptor(c.wind_kph)} from the ${compassName(c.wind_dir)}.`
 
   return (
-    <Tile icon={Wind} label="Wind" note={`${windDescriptor(c.wind_kph)} from the ${c.wind_dir}.`}>
-      <div className="flex items-center justify-between gap-3">
+    <Tile icon={Wind} label="Wind" note={note}>
+      <div className="flex h-full items-center justify-between gap-3">
         <div className="space-y-2">
           <BigValue value={speed.value} unit={speed.unit} />
           <div className="text-xs text-white/65 tabular-nums">
             Gusts {gust.value} {gust.unit}
           </div>
         </div>
-        <svg viewBox="0 0 100 100" className="h-[5.5rem] w-[5.5rem] shrink-0" aria-hidden>
-          <circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
-          {Array.from({ length: 36 }, (_, i) => (
-            <line
-              key={i}
-              x1="50"
-              y1="7"
-              x2="50"
-              y2={i % 9 === 0 ? "13" : "10"}
-              stroke={i % 9 === 0 ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.25)"}
-              strokeWidth="1"
-              transform={`rotate(${i * 10} 50 50)`}
-            />
-          ))}
-          {[
-            ["N", 50, 24],
-            ["E", 77, 53.5],
-            ["S", 50, 82],
-            ["W", 23, 53.5],
-          ].map(([t, x, y]) => (
-            <text key={t} x={x} y={y} textAnchor="middle" fontSize="9" fontWeight="600" fill="rgba(255,255,255,0.6)">
-              {t}
-            </text>
-          ))}
-          <g transform={`rotate(${rotation} 50 50)`}>
-            <line x1="50" y1="70" x2="50" y2="30" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M50 24 L56 34 L44 34 Z" fill="white" />
-            <circle cx="50" cy="72" r="3" fill="none" stroke="white" strokeWidth="2" />
-          </g>
+        <svg viewBox="0 0 100 100" className="h-[6.5rem] w-[6.5rem] shrink-0" aria-hidden>
+          <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+          {Array.from({ length: 72 }, (_, i) => {
+            const major = i % 18 === 0
+            const mid = i % 2 === 0
+            const a = polar(i * 5, 45)
+            const b = polar(i * 5, major ? 38 : mid ? 41 : 42.5)
+            return (
+              <line
+                key={i}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={major ? "rgba(255,255,255,0.8)" : mid ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.18)"}
+                strokeWidth={major ? 1.5 : 1}
+                strokeLinecap="round"
+              />
+            )
+          })}
+          {COMPASS_LETTERS.map(([t, deg]) => {
+            const { x, y } = polar(deg, 31)
+            return (
+              <text
+                key={t}
+                x={x}
+                y={y}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize="9"
+                fontWeight="600"
+                fill={t === "N" ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)"}
+              >
+                {t}
+              </text>
+            )
+          })}
+          {calm ? (
+            <circle cx="50" cy="50" r="3" fill="white" />
+          ) : (
+            <g transform={`rotate(${rotation} 50 50)`}>
+              {/* Tail ring marks where the wind comes from; the head points where it goes */}
+              <line x1="50" y1="64.5" x2="50" y2="37" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M50 31 L55 39 L45 39 Z" fill="white" strokeLinejoin="round" stroke="white" strokeWidth="1" />
+              <circle cx="50" cy="67" r="2.5" fill="none" stroke="white" strokeWidth="2" />
+            </g>
+          )}
         </svg>
       </div>
     </Tile>
