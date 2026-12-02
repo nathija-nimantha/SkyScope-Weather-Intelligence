@@ -34,13 +34,17 @@ function SkyBackgroundImpl({ kind, isDay }: SkyBackgroundProps) {
   )
   const drops = useMemo(
     () =>
-      Array.from({ length: 70 }, (_, i) => ({
-        left: rand(i, 6) * 100,
-        delay: rand(i, 7) * 2,
-        duration: 0.55 + rand(i, 8) * 0.5,
-        height: 50 + rand(i, 9) * 50,
-        opacity: 0.15 + rand(i, 10) * 0.3,
-      })),
+      Array.from({ length: 70 }, (_, i) => {
+        const duration = 0.55 + rand(i, 8) * 0.5
+        return {
+          left: rand(i, 6) * 100,
+          // Negative delay = already part-way through the fall, so no drop waits at the top.
+          offset: rand(i, 7) * duration,
+          duration,
+          height: 50 + rand(i, 9) * 50,
+          opacity: 0.15 + rand(i, 10) * 0.3,
+        }
+      }),
     [],
   )
   const flakes = useMemo(
@@ -104,7 +108,7 @@ function SkyBackgroundImpl({ kind, isDay }: SkyBackgroundProps) {
               left: `${d.left}%`,
               height: d.height,
               opacity: d.opacity,
-              animationDelay: `${d.delay}s`,
+              animationDelay: `-${d.offset}s`,
               animationDuration: `${d.duration}s`,
             }}
           />

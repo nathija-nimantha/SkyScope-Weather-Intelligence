@@ -139,8 +139,9 @@
 }
 
 @keyframes sky-rain {
+  /* Start fully above the viewport, whatever the drop's length */
   from {
-    transform: translate3d(0, -15vh, 0);
+    transform: translate3d(0, -100%, 0);
   }
   to {
     transform: translate3d(-4vh, 110vh, 0);
