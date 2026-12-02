@@ -1,17 +1,16 @@
 {
   "name": "skyscope",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.1.4",
-    "@radix-ui/react-slot": "1.1.1",
-    "@radix-ui/react-toast": "1.2.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.454.0",
@@ -22,14 +21,40 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^22",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"
   },
   "overrides": {
     "postcss": "$postcss"
-  }
+  },
+  "description": "Weather dashboard with live conditions, hourly and 3-day forecasts, air quality and an animated sky.",
+  "license": "MIT",
+  "author": "Nathija Nimantha",
+  "homepage": "https://sky-scope-weather-intelligence.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nathija-nimantha/skyscope-weather.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nathija-nimantha/skyscope-weather/issues"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "keywords": [
+    "weather",
+    "forecast",
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwindcss",
+    "weatherapi"
+  ]
 }

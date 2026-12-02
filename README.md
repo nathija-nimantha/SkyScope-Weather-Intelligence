@@ -1,126 +1,159 @@
-# 🌤️ SkyScope – Weather Intelligence App
+<div align="center">
 
-**SkyScope** is a modern and responsive weather intelligence web app built with **Next.js**, **TypeScript**, and **Tailwind CSS**. It provides accurate real-time weather data along with rich visual and analytical features for users who want a deeper understanding of atmospheric conditions.
+<img src="app/icon.svg" alt="SkyScope logo" width="72" height="72" />
 
----
+# SkyScope
 
-## 🚀 Features
+**The weather, at a glance.**
+A fast, good-looking weather dashboard with live conditions, hourly and 3-day forecasts,
+air quality and an animated sky that follows the weather.
 
-### 🔎 Search & Location
-- **City Autocomplete**: Suggestions appear as you type, with keyboard navigation.
-- **Use My Location**: One tap to load the weather where you are.
-- **Google Maps Link**: Open the current location on Google Maps.
+[![CI](https://github.com/nathija-nimantha/skyscope-weather/actions/workflows/ci.yml/badge.svg)](https://github.com/nathija-nimantha/skyscope-weather/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-### 📊 Forecasts & Conditions
-- **Current Conditions**: Temperature, condition, today's high/low and feels-like at a glance.
-- **24-Hour Forecast**: Hourly temperatures with a trend curve and rain chances.
-- **3-Day Forecast**: Daily low/high range bars, colour-coded by temperature.
-- **Today at a Glance**: Morning, afternoon, evening and overnight outlook.
-- **Detail Tiles**: Wind compass, sunrise/sunset arc, air quality (US EPA), UV index, feels like, humidity & dew point, precipitation, visibility and a pressure gauge.
-- **Weather Alerts**: Active government alerts shown on the main card.
+[**Live demo**](https://sky-scope-weather-intelligence.vercel.app) ·
+[Report a bug](https://github.com/nathija-nimantha/skyscope-weather/issues/new?template=bug_report.yml) ·
+[Request a feature](https://github.com/nathija-nimantha/skyscope-weather/issues/new?template=feature_request.yml)
 
-### 🎨 Interface
-- **Living Sky**: The background shifts with the condition and time of day, with rain, snow, stars and lightning effects.
-- **Frosted-Glass Bento Layout**: Responsive grid that re-flows for mobile, tablet and desktop.
-- **Settings That Stick**: Units (°C/°F, km/h · mph · m/s, hPa · inHg · kPa, metric/imperial), 12/24-hour time, auto-refresh, animations and default city — saved on your device.
-- **Accessible Motion**: Animations can be switched off and respect the OS "reduce motion" setting.
+<br />
 
-### 🔐 Secure & Efficient
-- **Server-side API Key**: The WeatherAPI key lives in a server-only env var (`WEATHER_API_KEY`) and is used by the `/api/weather` and `/api/search` routes, so it is never sent to the browser.
-- **Weather API Integration**: Uses [WeatherAPI.com](https://www.weatherapi.com) for real-time data.
+<img src="assets/screenshot-day.png" alt="SkyScope dashboard on a clear day" width="900" />
 
----
+</div>
 
-## 🧪 Tech Stack
+## Features
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **API**: [WeatherAPI.com](https://www.weatherapi.com)
+**Forecasts and conditions**
 
----
+- **Current conditions** — temperature, condition, today's high/low, feels-like and active weather alerts.
+- **Next 24 hours** — hourly temperatures with a trend curve and chance of rain or snow.
+- **3-day forecast** — daily low/high range bars, colour-coded by temperature, with a marker for right now.
+- **Today at a glance** — morning, afternoon, evening and overnight outlook.
+- **Detail tiles** — wind compass with gusts, sunrise/sunset arc and moon phase, air quality (US EPA index, PM2.5, PM10), UV index, humidity and dew point, precipitation, visibility and a pressure gauge.
 
-## 📦 Getting Started
+**Search**
 
-### 1. Clone the Repository
+- City autocomplete with full keyboard support (↑ ↓ Enter Esc).
+- One-tap weather for your current location.
+- Open any location in Google Maps.
+
+**Interface**
+
+- **Living sky** — the background follows the condition and time of day, with rain, snow, stars and lightning.
+- **Frosted-glass bento layout** that re-flows for phones, tablets and desktops.
+- **Settings that stick** — °C/°F, km/h · mph · m/s, hPa · inHg · kPa, metric/imperial, 12/24-hour time, auto-refresh, animations and default city, saved on your device.
+- **Accessible** — keyboard-friendly controls, visible focus states, and motion that can be switched off (it also respects the OS "reduce motion" setting).
+
+**Secure by design** — your WeatherAPI key stays on the server. The browser only talks to SkyScope's own API routes. See [SECURITY.md](SECURITY.md).
+
+## Screenshots
+
+| Rainy night | Mobile |
+| :---: | :---: |
+| <img src="assets/screenshot-rain-night.png" alt="Rainy night theme" width="600" /> | <img src="assets/screenshot-mobile.png" alt="Mobile layout" width="220" /> |
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Next.js 15](https://nextjs.org/) (App Router, Route Handlers) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| UI | [React 18](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/) dialog, [Lucide](https://lucide.dev/) icons, [Geist](https://vercel.com/font) font |
+| Data | [WeatherAPI.com](https://www.weatherapi.com/) — forecast, air quality, alerts, search |
+| Hosting | [Vercel](https://vercel.com/) |
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) 18.18 or newer
+- A free API key from [WeatherAPI.com](https://www.weatherapi.com/signup.aspx)
+
+### Run locally
+
 ```bash
-git clone https://github.com/yourusername/skyscope.git
-cd skyscope
-```
-
-### 2. Install Dependencies
-```bash
+git clone https://github.com/nathija-nimantha/skyscope-weather.git
+cd skyscope-weather
 npm install
-```
-
-### 3. Setup Environment Variables
-Create a `.env.local` file in the root directory and add your WeatherAPI key:
-```
-WEATHER_API_KEY=your_weatherapi_key_here
-```
-
-### 4. Run the App
-```bash
+cp .env.example .env.local   # then add your key
 npm run dev
 ```
 
-### 5. Build for Production
-```bash
-npm run build
-npm start
+Open [http://localhost:3000](http://localhost:3000).
+
+### Environment variables
+
+| Name | Required | Description |
+| --- | :---: | --- |
+| `WEATHER_API_KEY` | Yes | Your WeatherAPI.com key. Server-only — **do not** prefix it with `NEXT_PUBLIC_`. |
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Lint with ESLint |
+| `npm run typecheck` | Type-check with TypeScript |
+
+## Deployment
+
+The easiest way to deploy is Vercel:
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnathija-nimantha%2Fskyscope-weather&env=WEATHER_API_KEY&envDescription=Your%20WeatherAPI.com%20key%20(server-only)&envLink=https%3A%2F%2Fwww.weatherapi.com%2Fsignup.aspx)
+
+Or deploy anywhere that runs Next.js — just set `WEATHER_API_KEY` in the host's environment settings.
+
+## How it works
+
+```
+Browser ──► /api/weather?q=…  ──┐
+        └─► /api/search?q=…   ──┼──► WeatherAPI.com   (key added on the server)
+                                 │
+            lib/weatherapi-server.ts
 ```
 
----
+| Route | Purpose | Upstream |
+| --- | --- | --- |
+| `GET /api/weather?q=<city \| lat,lon \| id:N>` | Current conditions, hourly and 3-day forecast, air quality and alerts | `forecast.json` |
+| `GET /api/search?q=<text>` | City suggestions for the search box | `search.json` |
 
-## 📸 Screenshots
+Both routes validate the query, keep upstream error details private, and set CDN cache headers (5 minutes for weather, 1 day for search).
 
-### 🌤️ Clear Day
-![Clear day view](assets/screenshot-day.png)
+### Project structure
 
-### 🌧️ Rainy Night
-![Rainy night view](assets/screenshot-rain-night.png)
+```
+app/
+├── api/
+│   ├── search/route.ts      # City autocomplete proxy
+│   └── weather/route.ts     # Forecast proxy
+├── icon.svg                 # Favicon
+├── opengraph-image.tsx      # Social share image
+├── layout.tsx
+└── page.tsx                 # Dashboard: data loading, layout, header
+components/
+├── ui/sheet.tsx             # Radix dialog-based side sheet
+└── weather/                 # Hero, hourly, daily, day parts, tiles, search, settings, sky
+hooks/
+└── use-settings.ts          # Persisted user settings
+lib/
+├── weather-types.ts         # API and settings types
+├── weather-utils.ts         # Icons, sky themes, units, time and descriptors
+└── weatherapi-server.ts     # Server-only WeatherAPI client
+```
 
-### 📱 Mobile
-<img src="assets/screenshot-mobile.png" alt="Mobile view" width="320" />
+## Contributing
 
----
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
-## 📄 License
+## License
 
-MIT License
+Released under the [MIT License](LICENSE) © 2025 Nathija Nimantha.
 
-Copyright (c) 2025
+## Acknowledgements
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
----
-
-> ## 🌐 Live Demo (Optional)
-> [![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge&logo=vercel)](https://sky-scope-weather-intelligence.vercel.app/)
----
-
-## 🙌 Contributions
-
-Feel free to open issues or submit pull requests. Contributions are welcome!
-
----
-
-## ⭐ Support
-
-If you find this project helpful, give it a ⭐ on [GitHub](https://github.com/yourusername/skyscope)!
+Weather data by [WeatherAPI.com](https://www.weatherapi.com/).

@@ -4,9 +4,24 @@ import "./globals.css"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" })
 
+const description = "Live conditions, hourly and multi-day forecasts, air quality and more for any city."
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sky-scope-weather-intelligence.vercel.app"),
   title: "SkyScope — Weather Intelligence",
-  description: "Live conditions, hourly and multi-day forecasts, air quality and more for any city.",
+  description,
+  applicationName: "SkyScope",
+  openGraph: {
+    type: "website",
+    siteName: "SkyScope",
+    title: "SkyScope — Weather Intelligence",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SkyScope — Weather Intelligence",
+    description,
+  },
 }
 
 export const viewport: Viewport = {
