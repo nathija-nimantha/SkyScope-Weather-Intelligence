@@ -196,6 +196,30 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
+/* Sun on the sunrise/sunset arc */
+@keyframes sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-spin 60s linear infinite;
+}
+@keyframes sun-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+.sun-corona {
+  animation: sun-breathe 5s ease-in-out infinite;
+}
+
 /* Animations setting off, or the OS asks for reduced motion */
 [data-motion="off"] *,
 [data-motion="off"] *::before,
