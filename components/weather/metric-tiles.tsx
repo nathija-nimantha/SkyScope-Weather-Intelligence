@@ -10,6 +10,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react"
+import { useId } from "react"
 import type React from "react"
 import type { AppSettings, WeatherData } from "@/lib/weather-types"
 import {
@@ -135,6 +136,62 @@ function UvTile({ weather }: TileProps) {
   )
 }
 
+type RGB = [number, number, number]
+const mixRgb = (a: RGB, b: RGB, t: number) =>
+  `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`
+
+// 12 tapered rays, alternating long and short, pointing out from the centre.
+const SUN_RAYS = Array.from({ length: 12 }, (_, i) => {
+  const a = (i / 12) * Math.PI * 2
+  const len = i % 2 ? 13 : 17
+  const pt = (r: number, da: number) =>
+    `${(r * Math.cos(a + da)).toFixed(2)},${(r * Math.sin(a + da)).toFixed(2)}`
+  return `M${pt(6, -0.16)} L${pt(len, 0)} L${pt(6, 0.16)} Z`
+}).join(" ")
+
+/**
+ * A sun disc for the sunrise/sunset arc: white-hot core with limb darkening, a soft
+ * corona and faint slowly turning rays. It warms to orange as it nears the horizon.
+ */
+function SunGlyph({ x, y, horizon, elevation }: { x: number; y: number; horizon: number; elevation: number }) {
+  const id = useId().replace(/:/g, "")
+  const warm = 1 - Math.min(1, Math.max(0, elevation) / 0.5) // 1 on the horizon, 0 once well up
+  const mid = mixRgb([255, 236, 150], [255, 190, 110], warm)
+  const edge = mixRgb([251, 191, 36], [244, 114, 32], warm)
+  const glow = mixRgb([255, 214, 102], [251, 146, 60], warm)
+
+  return (
+    <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}>
+      <defs>
+        <radialGradient id={`${id}-corona`}>
+          <stop offset="0%" stopColor={glow} stopOpacity="0.6" />
+          <stop offset="35%" stopColor={glow} stopOpacity="0.25" />
+          <stop offset="100%" stopColor={glow} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-rays`} cx="0" cy="0" r="17" gradientUnits="userSpaceOnUse">
+          <stop offset="35%" stopColor={glow} stopOpacity="0.75" />
+          <stop offset="100%" stopColor={glow} stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`${id}-disc`}>
+          <stop offset="0%" stopColor="#fffef6" />
+          <stop offset="45%" stopColor={mid} />
+          <stop offset="85%" stopColor={edge} />
+          <stop offset="100%" stopColor={edge} stopOpacity="0.9" />
+        </radialGradient>
+        {/* Hide whatever is below the horizon, so a low sun sinks behind it */}
+        <clipPath id={`${id}-sky`}>
+          <rect x="-30" y="-30" width="60" height={30 + horizon - y} />
+        </clipPath>
+      </defs>
+      <circle className="sun-corona" r="22" fill={`url(#${id}-corona)`} />
+      <g clipPath={`url(#${id}-sky)`}>
+        <path className="sun-rays" d={SUN_RAYS} fill={`url(#${id}-rays)`} />
+        <circle r="6.5" fill={`url(#${id}-disc)`} />
+      </g>
+    </g>
+  )
+}
+
 function SunTile({ weather, settings }: TileProps) {
   const astro = weather.forecast.forecastday[0].astro
   const rise = parseAstroTime(astro.sunrise)
@@ -165,7 +222,7 @@ function SunTile({ weather, settings }: TileProps) {
       note={`${isUp ? "Sunset" : "Sunrise"} in ${h > 0 ? `${h}h ` : ""}${m}m · ${astro.moon_phase}`}
     >
       <BigValue value={formatClock(isUp ? set : rise, settings)} />
-      <svg viewBox="0 0 200 84" className="mt-2 w-full" aria-hidden>
+      <svg viewBox="0 0 200 84" className="mt-2 w-full overflow-visible" aria-hidden>
         <defs>
           <linearGradient id="sun-arc" x1="0" x2="1">
             <stop offset="0%" stopColor="rgba(253,224,71,0.2)" />
@@ -175,12 +232,7 @@ function SunTile({ weather, settings }: TileProps) {
         </defs>
         <path d="M16 74 A84 60 0 0 1 184 74" fill="none" stroke="url(#sun-arc)" strokeWidth="2" strokeDasharray="3 4" />
         <line x1="4" y1="74" x2="196" y2="74" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-        {isUp && (
-          <>
-            <circle cx={sx} cy={sy} r="11" fill="rgba(253,224,71,0.25)" />
-            <circle cx={sx} cy={sy} r="6" fill="#fde047" />
-          </>
-        )}
+        {isUp && <SunGlyph x={sx} y={sy} horizon={74} elevation={Math.sin(angle)} />}
       </svg>
       <div className="flex justify-between text-[11px] text-white/60 tabular-nums">
         <span>↑ {formatClock(rise, settings)}</span>
