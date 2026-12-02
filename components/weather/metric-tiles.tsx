@@ -86,8 +86,9 @@ function WindTile({ weather, settings }: TileProps) {
   const speed = formatWind(c.wind_kph, c.wind_mph, settings)
   const gust = formatWind(c.gust_kph, c.gust_mph, settings)
   const calm = c.wind_kph < 2
-  // wind_degree is where the wind comes FROM; the arrow shows where it blows TO.
-  const rotation = (c.wind_degree + 180) % 360
+  const id = useId().replace(/:/g, "")
+  // Like a wind vane, the red end of the needle points to where the wind comes FROM.
+  const rotation = c.wind_degree % 360
   const note = calm ? "Calm." : `${windDescriptor(c.wind_kph)} from the ${compassName(c.wind_dir)}.`
 
   return (
@@ -100,7 +101,19 @@ function WindTile({ weather, settings }: TileProps) {
           </div>
         </div>
         <svg viewBox="0 0 100 100" className="h-[6.5rem] w-[6.5rem] shrink-0" aria-hidden>
-          <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)" strokeWidth="1" />
+          <defs>
+            <radialGradient id={`${id}-face`}>
+              <stop offset="0%" stopColor="rgba(255,255,255,0.10)" />
+              <stop offset="100%" stopColor="rgba(255,255,255,0.03)" />
+            </radialGradient>
+            <radialGradient id={`${id}-cap`} cx="35%" cy="35%" r="75%">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#94a3b8" />
+            </radialGradient>
+          </defs>
+          {/* Bezel and dial face */}
+          <circle cx="50" cy="50" r="48" fill={`url(#${id}-face)`} stroke="rgba(255,255,255,0.28)" strokeWidth="1.5" />
+          <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.75" />
           {Array.from({ length: 72 }, (_, i) => {
             const major = i % 18 === 0
             const mid = i % 2 === 0
@@ -130,22 +143,32 @@ function WindTile({ weather, settings }: TileProps) {
                 dominantBaseline="central"
                 fontSize="9"
                 fontWeight="600"
-                fill={t === "N" ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)"}
+                fill={t === "N" ? "#f87171" : "rgba(255,255,255,0.6)"}
               >
                 {t}
               </text>
             )
           })}
-          {calm ? (
-            <circle cx="50" cy="50" r="3" fill="white" />
-          ) : (
-            <g transform={`rotate(${rotation} 50 50)`}>
-              {/* Tail ring marks where the wind comes from; the head points where it goes */}
-              <line x1="50" y1="64.5" x2="50" y2="37" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M50 31 L55 39 L45 39 Z" fill="white" strokeLinejoin="round" stroke="white" strokeWidth="1" />
-              <circle cx="50" cy="67" r="2.5" fill="none" stroke="white" strokeWidth="2" />
-            </g>
+          {!calm && (
+            <>
+              {/* Soft shadow under the needle */}
+              <path
+                d="M50 27 L54.5 50 L50 73 L45.5 50 Z"
+                fill="rgba(0,0,0,0.25)"
+                transform={`translate(0.8 1.2) rotate(${rotation} 50 50)`}
+              />
+              {/* Diamond needle pivoting on the exact centre; each half is two-tone for a bevelled look */}
+              <g transform={`rotate(${rotation} 50 50)`}>
+                <path d="M50 27 L45.5 50 L50 50 Z" fill="#f87171" />
+                <path d="M50 27 L54.5 50 L50 50 Z" fill="#dc2626" />
+                <path d="M50 73 L45.5 50 L50 50 Z" fill="#f8fafc" />
+                <path d="M50 73 L54.5 50 L50 50 Z" fill="#a8b4c4" />
+              </g>
+            </>
           )}
+          {/* Pivot cap */}
+          <circle cx="50" cy="50" r="3.6" fill={`url(#${id}-cap)`} stroke="rgba(15,23,42,0.45)" strokeWidth="0.6" />
+          <circle cx="50" cy="50" r="1.1" fill="#475569" />
         </svg>
       </div>
     </Tile>
