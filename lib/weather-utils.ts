@@ -227,6 +227,17 @@ export function feelsLikeNote(actualC: number, feelsC: number, humidity: number,
   return humidity > 60 ? "Humidity is making it feel warmer." : "Feels warmer than it is."
 }
 
+const COMPASS_WORDS: Record<string, string> = { N: "north", E: "east", S: "south", W: "west" }
+
+/** "WSW" → "west-southwest", "NE" → "northeast", "N" → "north". */
+export function compassName(abbr: string) {
+  const parts = abbr.toUpperCase().split("").map((ch) => COMPASS_WORDS[ch])
+  if (!parts.length || parts.some((w) => !w)) return abbr
+  // Non-breaking hyphen so "west‑southwest" never wraps across lines
+  if (parts.length === 3) return `${parts[0]}\u2011${parts[1]}${parts[2]}`
+  return parts.join("")
+}
+
 export function windDescriptor(kph: number) {
   if (kph < 2) return "Calm"
   if (kph < 12) return "Light breeze"
